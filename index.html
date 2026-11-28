@@ -221,7 +221,7 @@ function animate(){
   movePlayer(dt);
   teacherTime+=dt;timeLeft-=dt;
   const dx=player.position.x-teacher.position.x,dz=player.position.z-teacher.position.z,dist=Math.hypot(dx,dz);
-  if(dist<29){const chase=9.1*dt;teacher.position.x+=dx/(dist||1)*chase;teacher.position.z+=dz/(dist||1)*chase;}
+  if(dist<29){const chase=9.1*dt,stepX=dx/(dist||1)*chase,stepZ=dz/(dist||1)*chase,nx=THREE.MathUtils.clamp(teacher.position.x+stepX,-50,50),nz=THREE.MathUtils.clamp(teacher.position.z+stepZ,-42,43);if(!collides(nx,teacher.position.z,.72))teacher.position.x=nx;if(!collides(teacher.position.x,nz,.72))teacher.position.z=nz;else if(collides(nx,teacher.position.z,.72)&&!collides(teacher.position.x,teacher.position.z+stepZ,.72))teacher.position.z=THREE.MathUtils.clamp(teacher.position.z+stepZ,-42,43);}
   else {teacher.position.x=20+Math.sin(teacherTime*1.15)*18;teacher.position.z=-23+Math.sin(teacherTime*.72)*5;}
   teacher.rotation.y=Math.atan2(dx,dz);
   if(timeLeft<=0){timeLeft=0;lost=true;toast='Time is up. Music Sir wins this round.';updateHud();}
