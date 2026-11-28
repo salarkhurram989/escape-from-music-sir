@@ -1,0 +1,3 @@
+# Escape from Music Sir Upgrade Directive
+
+Act as a senior stealth/adventure game engineer. Preserve the existing school-campus setting, game identity, map, objectives and chase gameplay. Fix movement/camera, collision, map tracking, enemy navigation, detection/chase/catch, timer, note collection and gate escape. Improve campus visuals, room/route layout, mission objectives, sound cues, UI and replayability. Add functional stealth options (patrols, hiding, objective variations, difficulty) only when integrated. Fix mobile camera/touch controls, keyboard focus, resize and low-end performance. Keep minimap and AI state synchronized; protect saves. Implement real changes, validate flows, and never claim tests not run.
